@@ -1,0 +1,23 @@
+{
+  "name": "orca-chat-canvas",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Orca plugin: a card map of Claude Code and GitHub Copilot CLI sessions.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ryan-FanZhang/orca-chat-canvas.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "ci": "node scripts/check.mjs && node --test \"test/*.test.mjs\"",
+    "dev": "node dev/serve.mjs",
+    "validate": "orca plugin validate .",
+    "install:orca": "orca plugin install ."
+  }
+}

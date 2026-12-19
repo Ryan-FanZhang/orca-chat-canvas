@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>会话地图</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="scope" role="tablist" aria-label="范围">
+        <button type="button" role="tab" data-scope="workspace" aria-selected="true">当前工作区</button>
+        <button type="button" role="tab" data-scope="all" aria-selected="false">全部</button>
+      </div>
+      <span class="spacer"></span>
+      <button type="button" class="icon" id="btn-sessions" title="会话列表" aria-label="会话列表">☰</button>
+      <button type="button" class="icon" id="btn-fit" title="适应窗口" aria-label="适应窗口">⤢</button>
+      <button type="button" class="icon" id="btn-refresh" title="刷新" aria-label="刷新">↻</button>
+    </header>
+    <div class="sub" id="sub"></div>
+
+    <main id="stage" tabindex="0" aria-label="会话画布">
+      <div id="world">
+        <svg id="edges" aria-hidden="true"></svg>
+        <div id="cards"></div>
+      </div>
+      <div class="empty" id="empty" hidden></div>
+    </main>
+
+    <aside class="drawer" id="sessions" hidden>
+      <div class="drawer-head">
+        <strong>会话</strong>
+        <button type="button" class="link" id="btn-clear-focus">显示全部</button>
+      </div>
+      <ul id="session-list"></ul>
+    </aside>
+
+    <section class="detail" id="detail" hidden aria-live="polite">
+      <div class="detail-head">
+        <span class="dot" id="detail-dot"></span>
+        <span id="detail-title" class="detail-title"></span>
+        <button type="button" class="icon" id="btn-close-detail" aria-label="关闭">✕</button>
+      </div>
+      <div class="detail-meta" id="detail-meta"></div>
+      <div class="detail-body">
+        <h4>提问</h4>
+        <pre id="detail-prompt"></pre>
+        <h4>回答</h4>
+        <pre id="detail-answer"></pre>
+      </div>
+      <div class="detail-actions">
+        <button type="button" class="primary" id="btn-open">在 Orca 中打开会话</button>
+        <button type="button" id="btn-copy">复制 resume 命令</button>
+        <span class="status" id="detail-status"></span>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>

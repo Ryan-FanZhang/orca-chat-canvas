@@ -1,0 +1,87 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "chat-canvas",
+  "name": "Chat Canvas",
+  "version": "0.3.0",
+  "description": "Claude Code 与 GitHub Copilot CLI 会话的卡片地图：一问一卡，分叉与续接显示为分支，点卡片跳回会话。",
+  "author": {
+    "name": "Ryan-FanZhang",
+    "url": "https://github.com/Ryan-FanZhang"
+  },
+  "repository": "https://github.com/Ryan-FanZhang/orca-chat-canvas",
+  "homepage": "https://github.com/Ryan-FanZhang/orca-chat-canvas",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "map",
+        "title": "会话地图",
+        "icon": "branch",
+        "entry": "panel/index.html",
+        "whenHidden": "keep"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "showClaude",
+        "title": "显示 Claude Code 会话",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "showCopilot",
+        "title": "显示 GitHub Copilot CLI 会话",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "claudeProjectsDir",
+        "title": "Claude Code 会话目录",
+        "description": "留空时用 $CLAUDE_CONFIG_DIR/projects 或 ~/.claude/projects。",
+        "type": "string",
+        "default": "",
+        "placeholder": "~/.claude/projects"
+      },
+      {
+        "key": "copilotSessionDir",
+        "title": "Copilot CLI 会话目录",
+        "description": "留空时用 $COPILOT_HOME/session-state 或 ~/.copilot/session-state。",
+        "type": "string",
+        "default": "",
+        "placeholder": "~/.copilot/session-state"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "history:read"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
